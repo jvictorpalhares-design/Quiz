@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz Boladão</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <div class="container">
+    <h1 class="header-title">Bem-vindo(a) ao Quiz Boladão</h1>
+
+    <!-- Tela inicial -->
+    <div id="start-screen" class="quiz-container">
+      <input type="text" id="username" placeholder="Digite seu nome" class="input">
+      <button class="btn" onclick="startQuiz()">Iniciar Quiz</button>
+    </div>
+
+    <!-- Tela do quiz -->
+    <div id="quiz-screen" class="quiz-container" style="display:none;">
+      <div id="question-container" class="question-card"></div>
+      <div class="controls">
+        <button id="next-btn" class="btn" onclick="nextQuestion()" disabled>Próxima</button>
+      </div>
+      <div class="progress"><div class="progress-bar" id="progress-bar"></div></div>
+    </div>
+
+    <!-- Tela de resultado -->
+    <div id="result-screen" class="quiz-container" style="display:none;">
+      <h2>Resultado</h2>
+      <p id="score-summary"></p>
+      <canvas id="result-chart" width="300" height="300"></canvas>
+      <p id="feedback-message"></p>
+      <button class="btn" onclick="location.reload()">Jogar Novamente</button>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js"></script>
+
+</body>
+</html>

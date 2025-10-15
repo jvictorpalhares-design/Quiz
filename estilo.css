@@ -1,0 +1,194 @@
+/* ESTILO DO QUIZ */
+
+:root {
+  --bg1: #0a0014;
+  --bg2: #2b0049;
+  --highlight: rgba(255, 255, 255, 0.15);
+  --accent1: #a855f7;
+  --accent2: #c084fc;
+  --success: #50fa7b;
+  --radius: 14px;
+  --transition: 0.3s ease;
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  --metal-gray: #5b6770;   /* base cinza-azulada */
+  --metal-light: #9aaab5;  /* reflexo acetinado */
+}
+
+/* Fundo metálico animado */
+body {
+  margin: 0;
+  height: 100vh;
+  font-family: var(--font-sans);
+  color: #f3eaff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, var(--bg1), var(--bg2), #120026);
+  background-size: 400% 400%;
+  animation: metalGlow 12s ease-in-out infinite;
+  overflow-x: hidden;
+}
+
+@keyframes metalGlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Container principal (Card Geral) */
+.container {
+  width: 90%;
+  max-width: 700px;
+  background: linear-gradient(160deg, var(--metal-gray), var(--metal-light));
+  border-radius: var(--radius);
+  box-shadow: inset 0 0 25px rgba(255,255,255,0.05),
+              0 0 25px rgba(90,110,130,0.6);
+  padding: 24px;
+  backdrop-filter: blur(6px);
+  text-align: center;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.container:hover {
+  transform: translateY(-5px);
+  box-shadow: inset 0 0 35px rgba(255,255,255,0.1),
+              0 0 35px rgba(90,110,130,0.8);
+}
+
+/* Títulos */
+h1, h2 {
+  color: #fff;
+  text-shadow: 0 0 10px rgba(255,255,255,0.4);
+  letter-spacing: 1px;
+}
+
+/* Tela inicial */
+#start-screen input {
+  width: 80%;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.15);
+  background: rgba(255,255,255,0.08);
+  color: #fff;
+  margin-bottom: 12px;
+  transition: var(--transition);
+}
+#start-screen input:focus {
+  outline: none;
+  background: rgba(255,255,255,0.15);
+  box-shadow: 0 0 10px rgba(255,255,255,0.25);
+}
+
+/* Botões */
+.btn {
+  background: linear-gradient(90deg, var(--accent1), var(--accent2));
+  color: #fff;
+  font-weight: 600;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 10px rgba(168,85,247,0.5);
+}
+.btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 25px rgba(168,85,247,0.8);
+}
+
+/* Card de pergunta */
+#question-container {
+  margin-top: 20px;
+  background: linear-gradient(160deg, var(--metal-gray), var(--metal-light));
+  border-radius: var(--radius);
+  box-shadow: 0 0 20px rgba(255,255,255,0.1),
+              inset 0 0 15px rgba(168,85,247,0.2);
+  padding: 20px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+#question-container:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 25px rgba(255,255,255,0.15),
+              inset 0 0 18px rgba(168,85,247,0.25);
+}
+
+.question h3 {
+  color: #ffffff;
+  text-shadow: 0 0 8px rgba(255,255,255,0.4);
+}
+
+/* Opções */
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.options label {
+  background: linear-gradient(90deg, rgba(150,170,185,0.12), rgba(110,130,150,0.12));
+  border: 1px solid rgba(255,255,255,0.1);
+  padding: 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.options label:hover {
+  background: linear-gradient(90deg, rgba(150,170,185,0.25), rgba(110,130,150,0.25));
+  transform: translateY(-2px);
+}
+
+/* Barra de progresso */
+.progress {
+  height: 10px;
+  width: 100%;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.08);
+  margin-top: 20px;
+  overflow: hidden;
+}
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--success), #ffffff);
+  box-shadow: 0 0 15px rgba(80,250,123,0.6);
+  transition: width 0.5s ease;
+}
+
+/* Resultados */
+#result-screen {
+  text-align: center;
+}
+#score-summary {
+  font-weight: bold;
+  margin-top: 10px;
+}
+canvas {
+  margin-top: 16px;
+  filter: drop-shadow(0 0 8px rgba(255,255,255,0.3));
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+  .container {
+    width: 95%;
+    padding: 18px;
+  }
+  h1 {
+    font-size: 1.4rem;
+  }
+  .btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 16px;
+  }
+  h1 {
+    font-size: 1.2rem;
+  }
+  #start-screen input {
+    width: 100%;
+  }
+}
